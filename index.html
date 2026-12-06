@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115 年地政士考古題練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#172c37;font:1rem/1.7 system-ui,sans-serif}header{background:#103744;color:white;padding:1.3rem max(1rem,calc((100% - 900px)/2));white-space:normal}h1{font-size:clamp(1.35rem,4vw,2rem);margin:0}main{max-width:932px;margin:auto;padding:1rem}article{background:white;padding:clamp(1rem,4vw,2rem);border-radius:16px;margin:1rem 0;border:1px solid #cedde2}h2{margin:0 0 1rem}nav,.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between}button,select,textarea{font:inherit;color:inherit;border:1px solid #8ca9b2;border-radius:8px;padding:.6rem;background:white}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}textarea{display:block;width:100%;min-height:15rem;resize:vertical;margin:.4rem 0}label{font-weight:700}#prompt{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:1.5rem}a{color:#075872}:focus-visible{outline:3px solid #c77213;outline-offset:2px}#status{font-size:.9rem}footer{margin-top:1rem}
+</style>
+<header><h1>115 年地政士考古題練習</h1></header>
+<main>
+<div class="toolbar"><label for="jump">選擇題目</label><select id="jump"></select><span id="progress"></span></div>
+<article>
+<h2 id="heading" tabindex="-1"></h2>
+<div id="prompt"></div>
+<label for="answer">我的作答</label>
+<textarea id="answer" placeholder="在此輸入申論或作文"></textarea>
+<div class="toolbar"><span id="status" role="status"></span><button id="export">下載作答紀錄</button></div>
+</article>
+<article id="review" hidden aria-labelledby="reviewTitle">
+<h2 id="reviewTitle" tabindex="-1">參考解答</h2>
+<h3>我的作答</h3>
+<div id="submitted" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
+<h3>本題擬答來源</h3>
+<p id="answerNote"></p>
+<ul id="answerLinks"></ul>
+<button id="edit">返回修改作答</button>
+</article>
+<div class="toolbar"><button id="finish">完成作答，查看參考解答</button></div>
+<nav><button id="prev">上一題</button><button id="next">下一題</button></nav>
+<footer><a id="source" target="_blank" rel="noopener">查看考選部原卷</a></footer>
+</main>
+<script>
+const questions = [
+  {
+    "id": "0101-1",
+    "number": 1,
+    "subject": "國文（作文）",
+    "text": "人愈接近冷靜的心靈，往往就愈具有力量。《左傳•燭之武退秦師》中，燭之武在國家危急存亡之際，面對秦、晉兩國大軍，不僅沒有驚慌，反而能在夜間隻身出城，冷靜地分析利害關係，以言語勸退秦軍。《三國演義•空城計》中，諸葛亮在兵力懸殊的極端危險下，冷靜鎮定地大開城門，彈琴飲酒，利用司馬懿的多疑心理，以冷靜的心理戰化解危機。「冷靜」乃生活、職場中必須具備的重要能力，在遇到危急困難之際，能處變不驚，看清局勢，進而做出理性的判斷、智慧的抉擇，將危機化為轉機，將錯誤、困境轉化為成長的機會。請以「冷靜的力量」為題，作文一篇，結合自身的經歷或見聞為例，論析其在現代生活的意義與價值，及從中所獲得的省思。（50 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0101&t=Q"
+  },
+  {
+    "id": "0101-2",
+    "number": 2,
+    "subject": "國文（作文）",
+    "text": "近年，「快時尚」不僅製造環境災難，更演化出「超快時尚」（Ultra-fast fashion）。最新報告警示，全球服飾業碳排放量不減反增，原被寄予厚望的循環經濟策略，在實踐上正面臨政策、金融與消費者的多重挑戰。服裝影響研究所（AII）公布的《成衣業淨零路徑評估報告》顯示，2023 年全球成衣業排碳量達 9.4 億噸，年成長率 7.5%，乃是 2019 年追蹤以來的最大增幅。若趨勢不變，2030 年排放量將逼近 12 億噸。研究指出，成衣業超過九成的排放與原料有關，但推動循環經濟卻遭逢四大困境：\n①再生料成本高昂：國際原油價使石化原料更具競爭力，加上通膨壓力，品牌端極力壓低價格，難有餘裕投資再生材料。\n②規模化困難：紡織原料回收率不到 1%，品質不穩且未達經濟規模。\n③回收體系不健全：從回收、分選到再製造的系統尚未銜接。\n④消費習慣難改：消費者偏好低價、快速的產品，使維修、二手衣等環境友善模式難以打開市場。\n此外，「超快時尚」橫空出世，以極短上市週期與低價刺激購買慾，帶來海量跨境包裹與垃圾。這種典型的「線性經濟」——大量開採、生產、銷售並快速丟棄，讓淨零任務難上加難。\n數據顯示，目前纖維總產能仍有近六成來自化石燃料的人造纖維。以最常用的「聚酯纖維」為例，其回收料採用率在 2023 年不進反退，僅剩 12.5%，其餘如棉、羊毛、尼龍等回收率甚至低於 5%。\n儘管整體產業陷入停滯，部分領頭企業已使用高達 94%的回收聚酯，成功降低排放。AII 呼籲，品牌應設置「氣候基金」資助供應商轉型。服裝業若想撕下「拋棄式時尚」的負面標籤，必須將循環經濟從口號轉為核心戰略，透過創新融資與供應鏈合作，學會「慢下來」，減少對環境的副作用。\n問題：\n近年來，「快時尚」與「超快時尚」以低價、快速更新與大量行銷，改變了人們的消費習慣，也造成龐大的資源浪費與環境負擔。面對便利與永續之間的衝突，有人認為消費自由最重要，也有人主張應重新思考「需要」與「想要」的差別，建立更負責任的生活方式。\n請以「慢下來的選擇」為題，結合自身觀察、生活經驗或社會現象，說明你對消費文化與環境永續的看法。（50 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0101&t=Q"
+  },
+  {
+    "id": "0501-1",
+    "number": 1,
+    "subject": "民法概要與信託法概要",
+    "text": "甲 66 歲終生未婚、膝下無子，父母已過世，日前猝逝家中，有二位親兄弟乙丙多年不往來亦不願處理甲之後事。甲生前預立遺囑，將名下財產與積蓄共 1,002 萬元留給長期照顧他起居的乾兒子丁。請問：\n①乙丙對甲之遺產有無繼承權？（5 分）\n②乙丙是否喪失繼承權？（10 分）\n③乙丙對甲之遺產可對丁主張什麼權利？可請求之金額多少？（10 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0501&t=Q"
+  },
+  {
+    "id": "0501-2",
+    "number": 2,
+    "subject": "民法概要與信託法概要",
+    "text": "甲租用乙之土地建築房屋，甲已居住近 50 年。乙在日前將土地賣給建商丙並過戶完畢，丙因此要求甲拆屋還地。請問甲可以主張什麼權利？請以民法詳述之。（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0501&t=Q"
+  },
+  {
+    "id": "0501-3",
+    "number": 3,
+    "subject": "民法概要與信託法概要",
+    "text": "甲與乙分別共有 A 地，應有部分各二分之一，並登記於土地登記簿，甲與乙就共有之 A 地並未成立分管契約。甲以其應有部分設定普通抵押權於丙。嗣後甲乙分割 A 地為 A1 及 A2 二筆土地，而由甲乙各單獨取得所有權。請問共有物分割是否會影響丙之抵押權？丙之抵押權如何處理？請依民法詳述之。（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0501&t=Q"
+  },
+  {
+    "id": "0501-4",
+    "number": 4,
+    "subject": "民法概要與信託法概要",
+    "text": "甲長期照顧年邁母親丁，但長年居住美國的姊姊乙近日返臺後，私自帶著意識清楚的丁到銀行，將丁的千萬現金設立信託，受益人登記為乙與妹妹丙。請以信託法說明：\n①信託契約是否無效？（15 分）\n②甲可否請求受益人變更增加甲？（10 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0501&t=Q"
+  },
+  {
+    "id": "0502-1",
+    "number": 1,
+    "subject": "土地稅法規",
+    "text": "依民國 110 年 4 月 28 日修正的所得稅法規定，土地與房屋交易所得需課徵所得稅。請說明何種條件下可以免納所得稅？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0502&t=Q"
+  },
+  {
+    "id": "0502-2",
+    "number": 2,
+    "subject": "土地稅法規",
+    "text": "請說明遺產稅與贈與稅在免稅額的規定上有何異同？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0502&t=Q"
+  },
+  {
+    "id": "0502-3",
+    "number": 3,
+    "subject": "土地稅法規",
+    "text": "考量房屋稅為地方稅，係以直轄市及縣（市）政府規定之徵收率課徵，為簡化稅政，房屋稅條例於民國 113 年 1 月 3 日增訂第 6 條之 1，以明確納稅義務基準日及開徵期間。請說明第 6 條之 1 的重點為何？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0502&t=Q"
+  },
+  {
+    "id": "0502-4",
+    "number": 4,
+    "subject": "土地稅法規",
+    "text": "甲君民國 115 年 2 月 1 日出售其位於某市之都市土地一筆（原供自用住宅使用），面積 400 m2，前次申報現值 10,000 元/m2，本次申報現值 120,000 元/m2，物價指數 200 %，持有期間曾支出土地改良費用 20,000 元/m2，請計算甲君應納多少土地增值稅？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0502&t=Q"
+  },
+  {
+    "id": "0503-1",
+    "number": 1,
+    "subject": "土地登記實務",
+    "text": "委託人甲因考量自己罹患重病，惟兒子年幼，擔心無法扶養小孩至成年，且顧慮其他親屬覬覦財產，故將土地信託予乙公司出租、管理，並簽訂信託契約，約定以其子為受益人，待甲死亡之後將信託之土地移轉登記給子。請問本案土地由甲移轉至受託之乙公司，申請人為何？是否需繳納相關稅費？應備那些文件？若甲死亡，信託之土地應辦理何種登記？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0503&t=Q"
+  },
+  {
+    "id": "0503-2",
+    "number": 2,
+    "subject": "土地登記實務",
+    "text": "甲乙丙三人共有可建築土地一筆，權利範圍各持有三分之一。甲因長年居住在外縣市，對於土地疏於管理，與其他共有人亦缺乏聯繫。乙未徵得其他共有人同意於土地上建有房屋，惟未領得使用執照及辦理建物所有權第一次登記。甲發現後遂提出分割方案向市政府的不動產糾紛調處委員會申請調處，申請將土地分割為三筆，產權各自單獨所有，建有房屋的基地由乙持有，以釐清管理使用之權責。請問若調處成立，申請共有土地分割登記的程序及應備文件為何？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0503&t=Q"
+  },
+  {
+    "id": "0503-3",
+    "number": 3,
+    "subject": "土地登記實務",
+    "text": "某縣政府在民國 75 年興建國宅建物 5 棟及地下停車場，領有使用執照，國宅建物 5 棟已辦理建物登記，惟地下停車場領有使用執照、有編門牌號碼，卻未辦理建物所有權第一次登記。縣政府於今年將該地下停車場補辦建物所有權第一次登記，請問是否需要辦理建物第一次測量？辦理建物所有權第一次登記需要公告幾天？公告期間國宅所有權人提出異議，主張產權為國宅社區區分所有權人共有，請問地政機關依法應如何辦理？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0503&t=Q"
+  },
+  {
+    "id": "0503-4",
+    "number": 4,
+    "subject": "土地登記實務",
+    "text": "甲與共有人共有一筆土地，因為疏於管理土地被傾倒廢棄物且長滿雜草有妨害衛生之虞，被市政府依傳染病防治法發函通知限期清理環境，否則依法處以罰鍰。甲想通知其他共有人卻無相關資料，請問地籍資料分為那幾類？他可以申請那一類登記謄本以查明、通知及進行管理處分等作為？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0503&t=Q"
+  },
+  {
+    "id": "0504-1",
+    "number": 1,
+    "subject": "土地法規",
+    "text": "假設甲、乙、丙三人分別共有 A 地，應有部分各為三分之一。甲、乙考量土地開發效益，擬將 A 地全部設定「地上權」給丁建設公司，惟丙堅決反對。試依土地法第 34 條之 1 規定申論下列問題：\n①甲、乙得否未經丙同意，逕行將 A 地設定地上權予丁？其多數決之法定門檻為何？（10 分）\n②若甲、乙依法將 A 地設定地上權予丁，對丙應依法踐行何種事前程序與連帶清償責任？於辦理登記時，地政士須協助甲、乙提出何種證明？（15 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0504&t=Q"
+  },
+  {
+    "id": "0504-2",
+    "number": 2,
+    "subject": "土地法規",
+    "text": "試比較土地徵收條例之「區段徵收」（以申請發給抵價地為例）與平均地權條例之「市地重劃」，當原土地上有「設定抵押權」時，兩法規對於抵押權的處理程序與權利轉載機制上有何差異？若因開發致無法達到設定目的或未受土地分配時，權利人得如何主張權益？（25 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0504&t=Q"
+  },
+  {
+    "id": "0504-3",
+    "number": 3,
+    "subject": "土地法規",
+    "text": "地政士受委託辦理各項地政業務，應嚴守紀律並親自執行，以維護不動產交易安全。試依地政士法規定回答下列問題：\n①地政士原則上應自己處理受託事務，但在那些法定例外情形下，得將業務委由其他地政士辦理？又若僅係向登記機關辦理「送件及領件」工作，依法得由具備何種資格之「登記助理員」為之？地政士僱用該助理員之人數上限為何？（15 分）\n②若地政士未親自執行業務，且將其執業名義借給他人使用（允諾他人假藉其名義執行業務），此屬法規明文禁止之行為。違反此規定情節重大者，主管機關依法得施以何種懲戒處分？（10 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0504&t=Q"
+  },
+  {
+    "id": "0504-4",
+    "number": 4,
+    "subject": "土地法規",
+    "text": "依土地徵收條例規定，當國家徵收私有土地或建築改良物時，若為部分徵收，原所有權人得依法向主管機關申請「一併徵收」其殘餘部分。試依該條例之規定，申論下列事項：\n①原所有權人得申請一併徵收之「法定具體事由」為何？其提出申請之「法定期限」與「法定方式」為何？（15 分）\n②若原所有權人提出申請後欲反悔撤回，依法應於何種「期限與方式」為之？經核准一併徵收之殘餘部分，依法應給予何種補償？（10 分）",
+    "source": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?c=201&code=115050&q=1&s=0504&t=Q"
+  }
+];
+const el = id => document.getElementById(id);
+const references = {
+  '國文（作文）': ['chinese'],
+  '民法概要與信託法概要': ['civil-trust', 128690, 5412],
+  '土地稅法規': ['land-tax', 128689, 5414],
+  '土地登記實務': ['registration', 128688, 5413],
+  '土地法規': ['land-law', 128687, 102]
+};
+const publicExam = 'https://www.public.com.tw/previousexam/index?keyguid=6c81236b-6881-4c87-8096-d68372256154&keyname=%E5%9C%B0%E6%94%BF%E5%A3%AB';
+const questionCard = el('heading').closest('article');
+const key = 'moex-land-agent-115-answers-v1';
+let answers = {}, storageAvailable = true;
+try { answers = JSON.parse(localStorage.getItem(key) || '{}') || {}; }
+catch { storageAvailable = false; }
+let index = 0;
+questions.forEach((q, i) => el('jump').add(new Option(q.subject + '｜第 ' + q.number + ' 題', i)));
+function render(focus) {
+  const match = /^#q-(\d+)(\/解答|\/%E8%A7%A3%E7%AD%94)?$/i.exec(location.hash);
+  index = match && +match[1] >= 1 && +match[1] <= questions.length ? +match[1] - 1 : 0;
+  const q = questions[index];
+  el('heading').textContent = q.subject + '｜第 ' + q.number + ' 題';
+  el('prompt').textContent = q.text;
+  el('answer').value = answers[q.id] || '';
+  el('jump').value = index;
+  el('progress').textContent = (index + 1) + ' / ' + questions.length;
+  el('prev').disabled = index === 0;
+  el('next').disabled = index === questions.length - 1;
+  el('source').href = q.source;
+  const reviewing = Boolean(match?.[2]);
+  questionCard.hidden = reviewing;
+  el('finish').hidden = reviewing;
+  el('review').hidden = !reviewing;
+  if (reviewing) renderReview(q);
+  updateStatus();
+  if (focus) { window.scrollTo(0,0); el(reviewing ? 'reviewTitle' : 'heading').focus(); }
+}
+function renderReview(q) {
+  const [slug, pdf, subjectCode] = references[q.subject];
+  const links = [];
+  if (slug === 'registration') links.push(['陳律地政｜該科逐題擬答', 'https://chenlaw.org/exam/reg/115']);
+  links.push(['LandExam｜該科題目與解析', 'https://landexam.com/p/agent/115/' + slug]);
+  links.push(['公職王｜115 年各科擬答（需登入）', publicExam]);
+  if (pdf) links.push(['高點來勝｜該科解答 PDF（需登入）',
+    'https://member.get.com.tw/real-estate/exam/Download.ashx?iP=' + pdf + '&iDP=67602&iS=' + subjectCode]);
+  el('reviewTitle').textContent = q.subject + '｜第 ' + q.number + ' 題參考解答';
+  el('submitted').textContent = answers[q.id]?.trim() ? answers[q.id] : '這題尚未輸入作答。';
+  el('answerNote').textContent = '以下為第三方參考資料。開啟後請選第 ' + q.number + ' 題。' +
+    (pdf && q.number > 1 ? ' LandExam 此題的完整擬答需登入。' : '');
+  el('answerLinks').replaceChildren(...links.map(([label, href]) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.textContent = label;
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    item.append(link);
+    return item;
+  }));
+}
+function updateStatus() {
+  el('status').textContent = storageAvailable ? '作答自動儲存在此瀏覽器' : '此瀏覽器無法儲存草稿，請下載作答紀錄';
+}
+function go(i) { location.hash = 'q-' + (i + 1); }
+el('finish').onclick = () => { location.hash = 'q-' + (index + 1) + '/解答'; };
+el('edit').onclick = () => go(index);
+el('jump').onchange = e => go(+e.target.value);
+el('prev').onclick = () => go(index - 1);
+el('next').onclick = () => go(index + 1);
+el('answer').oninput = e => {
+  answers[questions[index].id] = e.target.value;
+  try { localStorage.setItem(key, JSON.stringify(answers)); storageAvailable = true; }
+  catch { storageAvailable = false; }
+  updateStatus();
+};
+el('export').onclick = () => {
+  const content = questions.filter(q => answers[q.id]?.trim()).map(q =>
+    q.subject + '｜第 ' + q.number + ' 題\n' + answers[q.id]).join('\n\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + content], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url; link.download = '115年地政士作答紀錄.txt'; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+addEventListener('hashchange', () => render(true));
+render(false);
+</script>
+</html>
